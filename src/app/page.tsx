@@ -1,123 +1,158 @@
-const quickStats = [
-  { label: "Active users", value: "1,284", tone: "from-cyan-400/90 to-blue-500/90" },
-  { label: "Security score", value: "99.2%", tone: "from-emerald-400/90 to-teal-500/90" },
-  { label: "Avg. response", value: "0.4s", tone: "from-amber-300/90 to-orange-500/90" },
-];
-
-const trustItems = ["Role-based access", "Encrypted sessions", "Activity monitoring"];
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+import Image from "next/image";
+import SearchBar from "@/components/search/SearchBar";
 
 export default function Home() {
+  const suggestions = [
+    "221111",
+    "Nurse",
+    "Engineer",
+    "Construction",
+    "Accountant",
+    "Programmer",
+    "Security",
+    "Legal",
+  ];
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.18),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.14),transparent_30%),linear-gradient(135deg,#06111f_0%,#09172a_48%,#0e1b2f_100%)] text-slate-100">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[64px_64px] opacity-30" />
-      <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
-      <div className="absolute -right-20 top-1/3 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
+    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-[#0077B6] selection:text-white overflow-x-hidden">
+      <Header />
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl items-center px-6 py-10 sm:px-8 lg:px-10">
-        <div className="grid w-full gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <section className="flex flex-col justify-between rounded-4xl border border-white/10 bg-white/6 p-8 shadow-[0_24px_80px_rgba(2,8,23,0.45)] backdrop-blur-xl sm:p-10">
-            <div className="space-y-8">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/10">
-                  <span className="text-lg font-semibold">P</span>
-                </div>
-                <div>
-                  <p className="text-sm uppercase tracking-[0.3em] text-cyan-200/70">Pulse Access</p>
-                  <p className="text-sm text-slate-300">Secure workspace login</p>
-                </div>
+      <main className="flex-1">
+        <section className="relative pt-16 pb-28 px-6 bg-gradient-to-b from-slate-50 via-white to-slate-50 overflow-hidden">
+          <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-gradient-to-tr from-blue-400/10 to-cyan-400/10 blur-[160px] pointer-events-none rounded-full"></div>
+
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            {/* Left Content / Search */}
+            <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 bg-[#0077B6]/10 border border-[#0077B6]/20 text-[#0077B6] text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm">
+                ✨ Australia General Skilled Migration Platform
               </div>
 
-              <div className="max-w-xl space-y-5">
-                <span className="inline-flex items-center rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100">
-                  Fast access for your Laravel-backed auth flow
+              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                Discover Your{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0077B6] via-[#00B4D8] to-blue-600">
+                  ANZSCO Pathway
                 </span>
-                <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-                  Sign in with a calm, focused interface.
-                </h1>
-                <p className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-                  A premium login screen designed to plug into your API later. Clean typography,
-                  strong contrast, and a dashboard preview that makes the app feel complete from day one.
-                </p>
-              </div>
+              </h1>
 
-              <div className="grid gap-4 sm:grid-cols-3">
-                {quickStats.map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-white/10 bg-slate-950/35 p-4">
-                    <div className={`mb-4 h-1.5 w-20 rounded-full bg-linear-to-r ${item.tone}`} />
-                    <p className="text-sm text-slate-400">{item.label}</p>
-                    <p className="mt-2 text-2xl font-semibold text-white">{item.value}</p>
-                  </div>
+              <p className="text-sm text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Empowering your migration future with real-time Australian visa
+                codes, occupational tracking, and smart state analytics.
+              </p>
+
+              <SearchBar />
+
+              {/* Suggestions Tags */}
+              <div className="text-xs text-slate-500 flex flex-wrap justify-center lg:justify-start items-center gap-2 pt-2">
+                <span className="font-bold text-slate-700">Popular:</span>
+                {suggestions.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[#0077B6] hover:text-white bg-white hover:bg-[#0077B6] px-3 py-1 rounded-xl border border-slate-200 transition cursor-pointer font-medium shadow-xs"
+                  >
+                    {tag}
+                  </span>
                 ))}
               </div>
-            </div>
 
-            <div className="mt-10 flex flex-wrap gap-3 text-sm text-slate-300">
-              {trustItems.map((item) => (
-                <span key={item} className="rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                  {item}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section className="relative flex items-center justify-center">
-            <div className="absolute inset-x-8 top-10 h-40 rounded-full bg-cyan-400/20 blur-3xl" />
-            <div className="relative w-full max-w-md rounded-4xl border border-white/10 bg-slate-950/70 p-6 shadow-[0_24px_80px_rgba(2,8,23,0.6)] backdrop-blur-xl sm:p-8">
-              <div className="mb-8">
-                <p className="text-sm uppercase tracking-[0.35em] text-cyan-200/70">Welcome back</p>
-                <h2 className="mt-3 text-3xl font-semibold text-white">Log in to continue</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Use your credentials when the Laravel API is connected.
-                </p>
-              </div>
-
-              <form className="space-y-5">
-                <label className="block space-y-2">
-                  <span className="text-sm font-medium text-slate-200">Email address</span>
-                  <input
-                    type="email"
-                    placeholder="you@company.com"
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/50 focus:bg-white/8"
-                  />
-                </label>
-
-                <label className="block space-y-2">
-                  <span className="text-sm font-medium text-slate-200">Password</span>
-                  <input
-                    type="password"
-                    placeholder="Enter your password"
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/50 focus:bg-white/8"
-                  />
-                </label>
-
-                <div className="flex items-center justify-between gap-3 text-sm text-slate-400">
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" className="h-4 w-4 rounded border-white/20 bg-transparent text-cyan-400 focus:ring-cyan-400" />
-                    Remember me
-                  </label>
-                  <a href="#" className="text-cyan-200 transition hover:text-cyan-100">
-                    Forgot password?
-                  </a>
-                </div>
-
-                <a
-                  href="/dashboard"
-                  className="flex h-12 w-full items-center justify-center rounded-2xl bg-linear-to-r from-cyan-400 to-blue-500 font-semibold text-slate-950 transition hover:brightness-110"
+              <div>
+                <Link
+                  href="/points-calculator"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-6 py-3.5 rounded-2xl shadow-md transition hover:border-[#0077B6]"
                 >
-                  Sign in
-                </a>
-              </form>
-
-              <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
-                <p className="font-medium text-white">Next step</p>
-                <p className="mt-1 leading-6">
-                  Send your Laravel login API later and I will wire the form to real authentication.
-                </p>
+                  <span>🧮</span> Skill Visa Point Calculator →
+                </Link>
               </div>
             </div>
-          </section>
-        </div>
-      </div>
-    </main>
+
+            {/* Right Side: 3D Floating Map with Clean Light Container */}
+            <div className="lg:col-span-5 flex justify-center relative perspective-[1000px]">
+              <div className="relative w-full max-w-[480px] aspect-square rounded-3xl backdrop-blur-2xl border border-slate-200 bg-white/80 p-8 flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.08)] group transition-all duration-700 hover:border-[#0077B6]/50 hover:shadow-[0_25px_60px_rgba(0,119,182,0.15)] hover:-translate-y-3">
+                {/* Subtle Background Glow Layer */}
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#0077B6]/5 via-transparent to-blue-500/5 opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+                {/* Pulse Ring Effect */}
+                <div className="absolute inset-0 rounded-3xl border border-[#0077B6]/30 animate-pulse pointer-events-none"></div>
+
+                {/* 3D Floating Image Container */}
+                <div className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-110">
+                  <Image
+                    src="/australia-map.png"
+                    alt="Australia Map Graphic"
+                    fill
+                    className="object-contain filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.15)] transition-all duration-700"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Feature Cards Section */}
+        <section className="max-w-7xl mx-auto px-6 py-24 relative">
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+              Interactive Migration Tools
+            </h2>
+            <p className="text-xs text-slate-500">
+              Targeted search facilities designed to filter optimal residency
+              pathways.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="relative bg-white border border-slate-200 p-8 rounded-3xl space-y-5 shadow-[0_10px_30px_rgba(0,0,0,0.04)] group hover:border-[#0077B6]/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition-transform">
+                🗺️
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">Search by State</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Discover state-sponsored visa allocations, regional lists, and
+                nomination guidelines instantly.
+              </p>
+              <span className="text-xs font-bold text-[#0077B6] group-hover:underline flex items-center gap-1">
+                Explore Maps →
+              </span>
+            </div>
+
+            <div className="relative bg-white border border-slate-200 p-8 rounded-3xl space-y-5 shadow-[0_10px_30px_rgba(0,0,0,0.04)] group hover:border-[#0077B6]/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition-transform">
+                🏛️
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">
+                Assessing Authority
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Quickly map your specific qualification code to the correct
+                skill-assessing authority.
+              </p>
+              <span className="text-xs font-bold text-[#0077B6] group-hover:underline flex items-center gap-1">
+                Check Authorities →
+              </span>
+            </div>
+
+            <div className="relative bg-white border border-slate-200 p-8 rounded-3xl space-y-5 shadow-[0_10px_30px_rgba(0,0,0,0.04)] group hover:border-[#0077B6]/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+              <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition-transform">
+                🔍
+              </div>
+              <h3 className="text-xl font-bold text-slate-900">Visa Finder Pro</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Smart filter for subclass 189, 190, and 491 general skilled
+                migration options seamlessly.
+              </p>
+              <span className="text-xs font-bold text-[#0077B6] group-hover:underline flex items-center gap-1">
+                Start Finder →
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }

@@ -1,3 +1,10 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState} from "react";
+import SearchBar from "@/components/search/SearchBar";
+
 const metrics = [
   { label: "Sessions", value: "12.4k", delta: "+18%" },
   { label: "Conversion", value: "8.7%", delta: "+2.1%" },
@@ -14,11 +21,48 @@ const activity = [
 
 const shortcuts = ["View users", "Open reports", "Review alerts", "Manage access"];
 
+
 export default function DashboardPage() {
+  const router = useRouter();
+  const handleLogout = async () => {
+    // Temporary UI-only logout: bypass Laravel API logout and redirect straight to login.
+    window.location.replace("/");
+    return;
+
+    // try {
+    //   const getCookie = (name: string) => {
+    //     const value = `; ${document.cookie}`;
+    //     const parts = value.split(`; ${name}=`);
+    //     if (parts.length === 2) return parts.pop()?.split(";").shift();
+    //   };
+
+    //   const xsrfToken = decodeURIComponent(getCookie("XSRF-TOKEN") || "");
+
+    //   await fetch("http://localhost:8000/api/logout", {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //       "Accept": "application/json",
+    //       "X-XSRF-TOKEN": xsrfToken,
+    //     },
+    //     credentials: "include",
+    //   });
+    // } catch (e) {
+    //   console.error(e);
+    // } finally {
+    //   // Browser cookies client-side par pan clear karo
+    //   document.cookie = "laravel_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    //   document.cookie = "XSRF-TOKEN=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+
+    //   // Hard redirect to login screen
+    //   window.location.replace("http://localhost:3000/");
+    // }
+  };
+
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.16),transparent_28%),linear-gradient(180deg,#07101d_0%,#0b1728_42%,#08101c_100%)] text-slate-100">
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-8 px-6 py-6 sm:px-8 lg:px-10">
-        <header className="flex flex-col gap-5 rounded-[1.8rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
+        {/* <header className="flex flex-col gap-5 rounded-[1.8rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.3em] text-cyan-200/70">Pulse Access</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">Dashboard</h1>
@@ -28,15 +72,54 @@ export default function DashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            
             <div className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-300">
               Signed in as <span className="text-white">admin@pulse.local</span>
             </div>
-            <a
-              href="/"
-              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+            <button
+              onClick={handleLogout}
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 cursor-pointer"
             >
               Logout
-            </a>
+            </button>
+          </div>
+        </header> */}
+
+        <header className="flex flex-col gap-5 rounded-[1.8rem] border border-white/10 bg-white/6 p-6 backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-sm uppercase tracking-[0.3em] text-cyan-200/70">
+              Pulse Access
+            </p>
+
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
+              Dashboard
+            </h1>
+
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+              A focused command center for your authenticated users, ready to connect
+              to the Laravel login API later.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {/* Search */}
+            <SearchBar />
+
+            {/* Logged in user */}
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm text-slate-300">
+              Signed in as{" "}
+              <span className="text-white">
+                admin@pulse.local
+              </span>
+            </div>
+
+            {/* Logout */}
+            <button
+              onClick={handleLogout}
+              className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/10 cursor-pointer"
+            >
+              Logout
+            </button>
           </div>
         </header>
 
