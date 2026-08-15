@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useMemo, useRef } from "react";
 import { searchDocs } from "@/services/searchService";
+import { createPortal } from "react-dom";
+
 
 type SearchItem = {
   id: number;
@@ -10,8 +12,13 @@ type SearchItem = {
   category: string;
   url: string;
 };
+type SearchBarProps = {
+  selectedSuggestion?: string;
+};
 
-export default function SearchBar() {
+export default function SearchBar({
+  selectedSuggestion,
+}: SearchBarProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
@@ -22,6 +29,13 @@ export default function SearchBar() {
 
   const listRef = useRef<HTMLDivElement>(null);
   const activeItemRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!selectedSuggestion) return;
+
+    setQuery(selectedSuggestion);
+    setOpen(true);
+  }, [selectedSuggestion]);
 
   useEffect(() => {
     const savedRecent = localStorage.getItem("search_recent");
@@ -183,9 +197,10 @@ export default function SearchBar() {
       </button>
 
       {/* Search Modal */}
-      {open && (
+      {open &&  typeof document !== "undefined" &&
+      createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-slate-900/40 px-4 pt-[22vh] backdrop-blur-md"
+          className="fixed inset-0 z-[999] flex items-start justify-center bg-slate-900/40 px-4 pt-[22vh] backdrop-blur-md"
           onMouseDown={() => setOpen(false)}
         >
           <div
@@ -243,7 +258,7 @@ export default function SearchBar() {
                             >
                               <div className="flex items-center gap-3">
                                 <span className="text-amber-500 text-sm">★</span>
-                                <span className="text-sm font-medium">
+                                <span className="text-sm font-medium text-slate-700">
                                   {item.title}
                                 </span>
                               </div>
@@ -285,7 +300,7 @@ export default function SearchBar() {
                             >
                               <div className="flex items-center gap-3">
                                 <span className="text-slate-400">🕒</span>
-                                <span className="text-sm font-medium">
+                                <span className="text-sm font-medium text-slate-700">
                                   {item.title}
                                 </span>
                               </div>
@@ -352,7 +367,7 @@ export default function SearchBar() {
                                   #
                                 </div>
                                 <div>
-                                  <h4 className="text-sm font-medium">
+                                  <h4 className="text-sm font-medium text-slate-700">
                                     {highlightText(item.title, query)}
                                   </h4>
                                   <p className="text-xs text-slate-400 line-clamp-1">
@@ -386,7 +401,8 @@ export default function SearchBar() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

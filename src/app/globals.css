@@ -32,3 +32,507 @@ a {
   background: rgba(125, 211, 252, 0.35);
   color: #f8fbff;
 }
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 0.75;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-15deg);
+  }
+  30% {
+    transform: rotate(15deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fly {
+  0% {
+    left: -8%;
+  }
+  25% {
+    left: 8%;
+  }
+  75% {
+    left: 92%;
+  }
+  100% {
+    left: 105%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* button start */
+/* =========================================
+   APPOINTMENT CTA BUTTON
+   ========================================= */
+
+.appointment-cta {
+  position: relative;
+  isolation: isolate;
+
+  display: none;
+  align-items: center;
+
+  overflow: hidden;
+
+  border-radius: 9999px;
+
+  padding: 0.75rem 1.5rem;
+
+  background: linear-gradient(
+    to right,
+    #0077b6,
+    #00b4d8
+  );
+
+  color: white !important;
+
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 24px -8px
+    rgba(0, 119, 182, 0.55);
+
+  transition:
+    box-shadow 300ms ease,
+    color 300ms ease;
+}
+
+/* Hover shadow */
+
+.appointment-cta:hover {
+  box-shadow:
+    0 10px 30px -6px
+    rgba(0, 119, 182, 0.7);
+}
+
+/* Keyboard focus */
+
+.appointment-cta:focus-visible {
+  outline: 2px solid #0077b6;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   DARK OVERLAY
+   ========================================= */
+
+.appointment-cta-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -10;
+
+  background: #0a2540;
+
+  opacity: 0;
+
+  transition: opacity 300ms ease;
+}
+
+.appointment-cta:hover
+.appointment-cta-overlay {
+  opacity: 0.2;
+}
+
+/* =========================================
+   YELLOW DECORATIVE RING
+   ========================================= */
+
+.appointment-cta-ring {
+  position: absolute;
+
+  right: -1.25rem;
+  top: -1.25rem;
+
+  width: 3rem;
+  height: 3rem;
+
+  border: 2px dashed #fcd34d;
+
+  border-radius: 9999px;
+
+  opacity: 0;
+
+  transform:
+    rotate(-20deg)
+    scale(0.75);
+
+  transition:
+    transform 500ms ease-out,
+    opacity 500ms ease-out;
+}
+
+.appointment-cta:hover
+.appointment-cta-ring {
+  opacity: 0.9;
+
+  transform:
+    rotate(0deg)
+    scale(1);
+}
+
+/* =========================================
+   BUTTON CONTENT
+   ========================================= */
+
+.appointment-cta-content {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  color: white !important;
+}
+
+/* =========================================
+   ARROW
+   ========================================= */
+
+.appointment-cta-arrow {
+  transition:
+    transform 300ms ease;
+}
+
+.appointment-cta:hover
+.appointment-cta-arrow {
+  transform: translateX(0.25rem);
+}
+
+/* =========================================
+   SAME AS sm:inline-flex
+   ========================================= */
+
+@media (min-width: 640px) {
+  .appointment-cta {
+    display: inline-flex;
+  }
+}
+
+/* button end  */
+
+/* main home page start  */
+/* =========================================
+   SKILL VISA POINT CALCULATOR BUTTON
+   ========================================= */
+
+.points-calculator-btn {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  overflow: hidden;
+
+  border-radius: 9999px;
+
+  padding: 0.875rem 1.5rem;
+
+  background: linear-gradient(
+    to right,
+    #0077b6,
+    #00b4d8,
+    #0ea5e9
+  );
+
+  color: white !important;
+
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 18px 40px
+    rgba(14, 165, 233, 0.28);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* =========================================
+   HOVER
+   ========================================= */
+
+.points-calculator-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 22px 44px
+    rgba(14, 165, 233, 0.35);
+}
+
+/* =========================================
+   DARK BLUE HOVER OVERLAY
+   ========================================= */
+
+.points-calculator-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -10;
+
+  background: #0a2540;
+
+  opacity: 0;
+
+  transition: opacity 300ms ease;
+}
+
+.points-calculator-btn:hover
+.points-calculator-overlay {
+  opacity: 0.15;
+}
+
+/* =========================================
+   YELLOW DASHED CIRCLE
+   ========================================= */
+
+.points-calculator-ring {
+  position: absolute;
+
+  right: -1.25rem;
+  top: -1.25rem;
+
+  width: 3rem;
+  height: 3rem;
+
+  border: 2px dashed #fcd34d;
+
+  border-radius: 9999px;
+
+  opacity: 0;
+
+  transform:
+    rotate(-20deg)
+    scale(0.75);
+
+  transition:
+    transform 500ms ease-out,
+    opacity 500ms ease-out;
+}
+
+.points-calculator-btn:hover
+.points-calculator-ring {
+  opacity: 0.9;
+
+  transform:
+    rotate(0deg)
+    scale(1);
+}
+
+/* =========================================
+   CALCULATOR ICON
+   ========================================= */
+
+.points-calculator-icon {
+  position: relative;
+  z-index: 10;
+
+  width: 1rem;
+  height: 1rem;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.points-calculator-content {
+  position: relative;
+  z-index: 10;
+
+  color: white !important;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   ARROW
+   ========================================= */
+
+.points-calculator-arrow {
+  position: relative;
+  z-index: 10;
+
+  color: white !important;
+
+  transition:
+    transform 300ms ease;
+}
+
+.points-calculator-btn:hover
+.points-calculator-arrow {
+  transform: translateX(0.25rem);
+}
+
+@keyframes slideInRight {
+  0% {
+    transform: perspective(1000px) rotateY(-90deg) translateX(60px);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutLeft {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1000px) rotateY(90deg) translateX(-60px);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 0.75;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes slowPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.15);
+  }
+}
+
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(24px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: drift 12s ease-in-out infinite;
+}
+
+.orb-one {
+  width: 360px;
+  height: 360px;
+  left: -60px;
+  top: 40px;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.32), rgba(125, 211, 252, 0));
+}
+
+.orb-two {
+  width: 420px;
+  height: 420px;
+  right: -80px;
+  bottom: 40px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0));
+  animation-delay: 2s;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  opacity: 0.7;
+  z-index: 0;
+  animation: slowPulse 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* main home page end */
