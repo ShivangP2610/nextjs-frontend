@@ -12,6 +12,7 @@ type SearchItem = {
   category: string;
   url: string;
 };
+
 type SearchBarProps = {
   selectedSuggestion?: string;
 };
